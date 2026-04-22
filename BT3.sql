@@ -1,0 +1,27 @@
+CREATE DATABASE customers;
+USE customers;
+
+CREATE TABLE Customers (
+    CustomerID INT AUTO_INCREMENT PRIMARY KEY,
+    FullName VARCHAR(100),
+    Email VARCHAR(100),
+    Age INT
+);
+
+ALTER TABLE Customers
+MODIFY CustomerID INT AUTO_INCREMENT;
+
+ALTER TABLE Customers
+MODIFY FullName VARCHAR(100) NOT NULL;
+
+ALTER TABLE Customers
+MODIFY Email VARCHAR(100) NOT NULL;
+
+ALTER TABLE Customers
+ADD CONSTRAINT unique_email UNIQUE (Email);
+
+ALTER TABLE Customers
+MODIFY Age INT NOT NULL;
+
+ALTER TABLE Customers
+ADD CONSTRAINT chk_age CHECK (Age >= 0);
